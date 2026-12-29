@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>Air Studio — Collection de sneakers</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="header shell">
+    <a class="logo" href="index.html" aria-label="Air Studio, accueil"><span class="logo-mark" aria-hidden="true">↗</span> AIR<span>STUDIO</span></a>
+    <nav aria-label="Navigation de la boutique"><a href="#collection">Collection</a><a href="#details">Détails</a><a href="../../index.html#projets">Portfolio ↗</a></nav>
+    <button class="bag" id="open-bag" type="button">Panier <span id="bag-count">0</span></button>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="product-title">
+      <div class="back-word" aria-hidden="true">AIR MAX</div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Collection sneakers</p>
+        <h1 id="product-title">Nike<br>Air Max 95</h1>
+        <p class="description" id="description">Une silhouette sculptée et un amorti visible, pour un style qui traverse les générations.</p>
+        <button class="primary" id="shop" type="button">Choisir ma taille <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="shoe-stage"><img id="hero-shoe" src="air-max-95-cutout.png" alt="Nike Air Max 95, blanc et bleu"><span class="stage-shadow" aria-hidden="true"></span></div>
+      <div class="edition"><span>ÉDITION</span><strong id="edition">01 / 02</strong></div>
+    </section>
+    <section class="collection shell" id="collection" aria-labelledby="collection-title">
+      <div class="collection-heading"><div><p class="eyebrow">Explorer</p><h2 id="collection-title">La collection</h2></div><div class="arrows"><button id="prev" type="button" aria-label="Modèle précédent">←</button><button id="next" type="button" aria-label="Modèle suivant">→</button></div></div>
+      <div id="models" class="models"></div>
+    </section>
+    <section class="details shell" id="details"><div><p class="eyebrow">Fiche produit</p><h2 id="detail-title">Nike Air Max 95</h2></div><dl id="specs"></dl></section>
+  </main>
+  <footer class="footer shell"><span>Air Studio · Boutique de démonstration</span><a href="../../index.html#projets">← Retour au portfolio</a><details><summary>Crédits des images</summary><p>Photos Footshop et Jimmka89, via Wikimedia Commons, sous <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Fonds retirés pour cette présentation. Les images adaptées restent sous la même licence. <a href="https://commons.wikimedia.org/wiki/File:Nike_Air_Max_95.png">Air Max 95</a> · <a href="https://commons.wikimedia.org/wiki/File:Nike_Air_Max_93.png">Air Max 93</a>.</p></details></footer>
+  <dialog id="size-dialog"><div class="dialog-head"><h2>Choisir une taille</h2><button class="close" data-close="size-dialog" aria-label="Fermer">×</button></div><p id="size-model"></p><p class="eyebrow">Pointure EU</p><div class="sizes" id="sizes"></div><button class="primary full" id="add" disabled>Ajouter au panier</button><p class="note">Commande simulée, aucun paiement réel.</p></dialog>
+  <dialog id="bag-dialog"><div class="dialog-head"><h2>Votre panier</h2><button class="close" data-close="bag-dialog" aria-label="Fermer">×</button></div><div id="bag-lines"></div><div class="total"><span>Total</span><strong id="total">0 FCFA</strong></div><button class="primary full" id="checkout" disabled>Récapitulatif</button><p id="confirmation" class="note" role="status"></p></dialog>
+</body>
+</html>
