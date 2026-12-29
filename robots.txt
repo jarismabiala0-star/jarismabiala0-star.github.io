@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jarismabiala0-star.github.io/sitemap.xml
