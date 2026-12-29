@@ -1,4 +1,3 @@
-const CONTACT_EMAIL = "jarismabiala0@gmail.com";
 
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
@@ -27,21 +26,6 @@ document.querySelectorAll(".filter").forEach((button) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
-
-const WHATSAPP_NUMBER = "242040364855";
-const form = document.querySelector("#contact-form");
-form?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const email = String(data.get("email") || "").trim();
-  const message = [
-    "Bonjour Jaris, je suis " + data.get("name") + ".",
-    "Sujet : " + data.get("subject"),
-    String(data.get("message") || ""),
-    email ? "Mon e-mail : " + email : ""
-  ].filter(Boolean).join("\n\n");
-  window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-});
 
 const animatedGauges = document.querySelectorAll(".gauge-fill");
 if ("IntersectionObserver" in window) {
