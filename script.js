@@ -28,32 +28,19 @@ document.querySelectorAll(".filter").forEach((button) => {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+const WHATSAPP_NUMBER = "242040364855";
 const form = document.querySelector("#contact-form");
-const note = document.querySelector("#form-note");
-const emailLink = document.querySelector(".contact-email");
-
-if (CONTACT_EMAIL) {
-  emailLink.href = `mailto:${CONTACT_EMAIL}`;
-  emailLink.textContent = `${CONTACT_EMAIL} ↗`;
-  form.querySelector("button[type=submit]").disabled = false;
-  form.querySelector("button[type=submit]").style.opacity = "1";
-  note.textContent = "Votre application e-mail s’ouvrira avec le message préparé.";
-} else {
-  emailLink.removeAttribute("href");
-  emailLink.setAttribute("aria-label", "Adresse e-mail à renseigner");
-  form.querySelector("button[type=submit]").disabled = true;
-  form.querySelector("button[type=submit]").title = "Ajoutez votre adresse e-mail dans script.js pour activer le formulaire.";
-  form.querySelector("button[type=submit]").style.opacity = ".55";
-  note.textContent = "Adresse e-mail à renseigner pour activer le formulaire.";
-}
-
-form.addEventListener("submit", (event) => {
+form?.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!CONTACT_EMAIL) return;
   const data = new FormData(form);
-  const subject = encodeURIComponent(String(data.get("subject")));
-  const body = encodeURIComponent(`Nom : ${data.get("name")}\nE-mail : ${data.get("email")}\n\n${data.get("message")}`);
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  const email = String(data.get("email") || "").trim();
+  const message = [
+    "Bonjour Jaris, je suis " + data.get("name") + ".",
+    "Sujet : " + data.get("subject"),
+    String(data.get("message") || ""),
+    email ? "Mon e-mail : " + email : ""
+  ].filter(Boolean).join("\n\n");
+  window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 });
 
 const animatedGauges = document.querySelectorAll(".gauge-fill");
